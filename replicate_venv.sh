@@ -2,8 +2,8 @@
 # Copy .venvs/sglang from c04 to the worker nodes at the same absolute path with rsync, plus the
 # uv-managed CPython its pyvenv.cfg points to where a node lacks it, then verify on each node.
 #
-#   ./replicate_venv.sh                  c11, c13 and c14 in parallel
-#   ./replicate_venv.sh 10.78.202.42     one node
+#   ./replicate_venv.sh                  c11, c13 and c05 in parallel
+#   ./replicate_venv.sh 10.78.202.33     one node
 #
 # KIMI_VENV copies another build_venv.sh build. While the service runs, rsync on both ends is
 # bound to Grace memory (its page cache would otherwise land in HBM) and the GPU check is skipped
@@ -20,7 +20,7 @@ VERIFY_GPU=${KIMI_VERIFY_GPU:-0}
 PYDIR=$(dirname "$(sed -n 's/^home = //p' "$VENV/pyvenv.cfg")")
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10"
 WORKERS=("$@")
-[ ${#WORKERS[@]} -gt 0 ] || WORKERS=(10.78.202.39 10.78.202.41 10.78.202.42)
+[ ${#WORKERS[@]} -gt 0 ] || WORKERS=(10.78.202.39 10.78.202.41 10.78.202.33)
 
 [ -f "$VENV/kimi-build.json" ] || { echo "error: $VENV is not a finished build_venv.sh build" >&2; exit 1; }
 local_python=$(sha256sum "$PYDIR/bin/python3.12" | cut -d' ' -f1)

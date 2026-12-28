@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Stage a pinned Hugging Face snapshot on all four nodes: download it once on c04 into a flat
 # --local-dir (not the HF cache, whose symlinks break trust_remote_code; sglang#39568), rsync it
-# to c11, c13 and c14 over bond0, and verify every file on every node against the HF hashes.
+# to c11, c13 and c05 over bond0, and verify every file on every node against the HF hashes.
 #
 #   ./stage_weights.sh download   pro|draft                 on c04, then verify there
-#   ./stage_weights.sh distribute pro|draft [IPs...]        c04 -> workers (default c11 c13 c14)
+#   ./stage_weights.sh distribute pro|draft [IPs...]        c04 -> workers (default c11 c13 c05)
 #   ./stage_weights.sh verify     pro|draft [IPs...]        default: all four nodes
 set -euo pipefail
 
@@ -18,8 +18,8 @@ SSH="ssh -o BatchMode=yes -o ConnectTimeout=10"
 # AES-GCM uses the Grace cores' crypto extensions; one stream is CPU-bound well below bond0.
 RSYNC_SSH="$SSH -c aes128-gcm@openssh.com"
 STREAMS=${STREAMS:-8}
-ALL=(10.78.202.32 10.78.202.39 10.78.202.41 10.78.202.42)
-WORKERS=(10.78.202.39 10.78.202.41 10.78.202.42)
+ALL=(10.78.202.32 10.78.202.39 10.78.202.41 10.78.202.33)
+WORKERS=(10.78.202.39 10.78.202.41 10.78.202.33)
 
 KIND=${2:-}
 case "$KIND" in

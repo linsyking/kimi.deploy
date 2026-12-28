@@ -11,7 +11,7 @@ tokenizer, encoder and the DFLASH draft load unchanged.
 
     checkpoint_overlay.py download     on c04: the patch's 14.7 GB of compressed deltas
     checkpoint_overlay.py build        on c04 (venv Python): deltas + official shards -> overlay
-    checkpoint_overlay.py distribute   on c04: rsync the overlay to c11, c13, c14 and verify it there
+    checkpoint_overlay.py distribute   on c04: rsync the overlay to c11, c13, c05 and verify it there
     checkpoint_overlay.py verify       hash the overlay on this node and record it as verified
     checkpoint_overlay.py check        the cheap check kimictl runs before a start (no hashing)
 

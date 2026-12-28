@@ -16,9 +16,9 @@
       "hostname": "s04-p1-dgx-02-c13"
     },
     {
-      "name": "c14",
-      "host": "10.78.202.42",
-      "hostname": "s04-p1-dgx-02-c14"
+      "name": "c05",
+      "host": "10.78.202.33",
+      "hostname": "s04-p1-dgx-02-c05"
     }
   ],
   "bind_host": "10.78.202.32",

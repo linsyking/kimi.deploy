@@ -1,4 +1,4 @@
-# Kimi K3.1 Pro on c04, c11, c13, c14
+# Kimi K3.1 Pro on c04, c11, c13, c05
 
 One SGLang server for moonshotai/Kimi-K3.1-Pro spanning four GB200 trays (16 GPUs) in the
 s04-p1-dgx-02 NVL72 rack: TP16 · DCP16, with c04 (10.78.202.32) as rank 0. The API is
@@ -44,7 +44,7 @@ Diagnostics for output corruption (DEPLOYMENT_STATUS.md, "Claude Code mess"); ea
     ./decode_drift_check.py # greedy decodes re-scored by one prefill: tokens the prefill ranks low
     ./determinism_check.py  # one saved sequence prefilled several times: run-to-run logprob noise
 
-Each node runs one rank in a tmux session (`kimi-c04` ... `kimi-c14`) on the node-local
+Each node runs one rank in a tmux session (`kimi-c04` ... `kimi-c05`) on the node-local
 socket `.runs/kimi-tmux`, logging to `sglang.log` in this directory on that node; earlier
 logs move to `logs/`. `start` refuses to run if any GPU has compute processes or memory in
 use, a recovery action other than None, or an unhealthy fabric, or if a rank is already up.
@@ -256,7 +256,7 @@ reproducing the Python layer of the branch's `docker/k31.Dockerfile` with uv:
 
 `verify_venv.py [--gpu]` checks the pins, the K3.1 model class, TreeCore, DynBlock and the
 toolchain on a node. `replicate_venv.sh` rsyncs the venv (and the uv Python if missing) to the
-same path on c11, c13 and c14 and runs the check there. Kernel caches are node-local under
+same path on c11, c13 and c05 and runs the check there. Kernel caches are node-local under
 `.runs/kernel-cache/<venv>`; the launcher sets `HOME` to the scratch home because
 non-interactive SSH gets the NFS home.
 
@@ -277,7 +277,7 @@ exists for 7422c70f only: that commit removed `need_lse` from `dcp_trtllm_sparse
 DFLASH draft's sliding-window caller still passes it, which fails at startup. kimictl drops the
 keyword in engine processes; on builds that still take it the shim does nothing.
 
-Tools on every node: `~/.local/bin/{rsync,tmux,uv}` (c14's were copied from c04's conda-forge
+Tools on every node: `~/.local/bin/{rsync,tmux,uv}` (c05's were copied from c04's conda-forge
 prefix `~/.local/opt/sysutils`). No node has a system rsync, and `~/.local/bin` is not on the
 non-interactive SSH PATH, so scripts use absolute paths.
 
@@ -311,7 +311,7 @@ Making the overlay, on c04 (each step checks the previous one):
 
     ./checkpoint_overlay.py download                      # 278 compressed XOR deltas, 14.7 GB
     .venvs/sglang/bin/python -I checkpoint_overlay.py build   # deltas + official shards -> overlay
-    ./checkpoint_overlay.py distribute                    # rsync to c11, c13, c14; verify on each
+    ./checkpoint_overlay.py distribute                    # rsync to c11, c13, c05; verify on each
 
 `build` checks every step against the patch manifest:
 

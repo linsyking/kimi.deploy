@@ -1,6 +1,6 @@
-# Deployment status — 2026-11-17
+# Deployment status — 2026-12-28
 
-Kimi K3.1 Pro, TP16 · DCP16 across c04 (rank 0), c11, c13 and c14, on
+Kimi K3.1 Pro, TP16 · DCP16 across c04 (rank 0), c11, c13 and c05, on
 http://10.78.202.32:30000/v1 (model `kimi-k3.1-pro`). Stage 3 (DFLASH, 8 draft tokens, radix
 prefix cache without HiCache) plus Anthropic web search and thinking budget, with OpenSERP replacing
 Exa on 2026-11-17, official weights and a 1,046,528-token context. It runs SGLang 7422c70f with the
@@ -8,7 +8,8 @@ model's sampling defaults (temperature 1.0, top_p 0.95), plus Anthropic PDF and 
 server ran from 21:09 UTC on 2026-11-13 (13:09 PST) until 20:05:37 PST (04:05 UTC on 2026-11-14), when an
 uncorrectable NVLink error stopped it and left every GPU needing a reset ("Uncorrectable NVLink
 error" below). After the nodes were rebooted on 2026-11-14, the server was restarted with OpenSERP on 2026-11-17
-and is published through frp on remote port 8313. Every item of
+and stopped cleanly on 2026-11-18. c05 replaced c14 on 2026-12-28 and the server has run since about
+04:03 PST; the frp tunnel is stopped. Every item of
 the brief's validation checklist passes for all stages. pqhaz's abliteration overlay served from
 2026-11-11 08:36 UTC until it was found to corrupt long structured output in Claude Code ("Claude
 Code mess" below); `./modelctl abliterated` brings it back.
@@ -26,6 +27,22 @@ Code mess" below); `./modelctl abliterated` brings it back.
 | Engine upgrade | 7422c70f (branch head) serving since 2026-11-12; 8b180ca9 kept for rollback |
 | Claude Code mess | reproduced; caused by the abliteration overlay, measured against the official weights |
 | PDF and text documents | ported from ds.deploy `bed126d`; serving since 2026-11-12 17:08 UTC; all checks pass |
+
+## c05 replaces c14 (2026-12-28)
+
+Sections below that mention c14 describe the old rank 3. At the user's request its Kimi weights, draft
+and `kimi.deploy` were deleted; its logs and load records are in c04's
+`logs/c14-retired/c14-kimi-records-20261228.tar.gz`. Other files there (`rl`, `cuda-13.3`, `.local`,
+Qwen2.5-0.5B-Instruct) were kept.
+
+- c05 (10.78.202.33) was idle and healthy: 18/18 NVLink links per GPU, same ClusterUUID and clique.
+- Provisioned from c04: `~/.local` tools and uv Python, both venvs (`verify_venv.py --gpu` passes),
+  the draft (5 files), the weights (112 files, 1.561 TB, all hashes match) and the overlay.
+- `STREAMS=16` beside the venv copies made c05's sshd refuse 4 streams (`kex_exchange_identification`);
+  the default 8 finished the copy.
+- Ready after 707 s; earlier starts took about 351 s. c05 began without a kernel cache, the likely reason.
+- `smoke_test.py` passes (`.runs/smoke/20261228-040324.json`); one request decodes at 189.8 tok/s median.
+  No NVLink, CUDA or watchdog errors on any node.
 
 ## OpenSERP replaces Exa (2026-11-17)
 
