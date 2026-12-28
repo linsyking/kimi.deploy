@@ -8,8 +8,9 @@ model's sampling defaults (temperature 1.0, top_p 0.95), plus Anthropic PDF and 
 server ran from 21:09 UTC on 2026-11-13 (13:09 PST) until 20:05:37 PST (04:05 UTC on 2026-11-14), when an
 uncorrectable NVLink error stopped it and left every GPU needing a reset ("Uncorrectable NVLink
 error" below). After the nodes were rebooted on 2026-11-14, the server was restarted with OpenSERP on 2026-11-17
-and stopped cleanly on 2026-11-18. c05 replaced c14 on 2026-12-28 and the server has run since about
-04:03 PST, published through frp on remote port 8313 again at the user's request. Every item of
+and stopped cleanly on 2026-11-18. c05 replaced c14 on 2026-12-28 and the server ran, published
+through frp, from about 04:03 to 07:30 PST that day. At the user's request engine and tunnel are now
+stopped (graceful, all GPUs free). Every item of
 the brief's validation checklist passes for all stages. pqhaz's abliteration overlay served from
 2026-11-11 08:36 UTC until it was found to corrupt long structured output in Claude Code ("Claude
 Code mess" below); `./modelctl abliterated` brings it back.
